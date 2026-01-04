@@ -1,0 +1,65 @@
+<main class="page">
+  <section class="card">
+    <header class="card__header">
+      <p class="eyebrow">Saved profile</p>
+      <h1>Profile summary</h1>
+      <p class="subtitle">Review the details we stored in Postgres.</p>
+    </header>
+
+    <div class="status" *ngIf="isLoading || loadError">
+      <p class="status__success" *ngIf="isLoading">Loading profile...</p>
+      <p class="status__error" *ngIf="loadError">{{ loadError }}</p>
+    </div>
+
+    <div class="details" *ngIf="profile">
+      <div class="detail">
+        <span class="label">Name</span>
+        <span class="value">{{ profile.firstName }} {{ profile.lastName }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">Gender</span>
+        <span class="value">{{ profile.gender }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">Street Address</span>
+        <span class="value">{{ profile.streetAddress }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">City</span>
+        <span class="value">{{ profile.city }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">State</span>
+        <span class="value">{{ profile.state }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">Country</span>
+        <span class="value">{{ profile.country }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">Race</span>
+        <span class="value">{{ profile.race }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">Disabled</span>
+        <span class="value">{{ profile.disabledStatus }}</span>
+      </div>
+      <div class="detail">
+        <span class="label">Protected Veteran</span>
+        <span class="value">{{ profile.protectedVeteranStatus }}</span>
+      </div>
+      <div class="detail" *ngIf="profile.resumeUrl">
+        <span class="label">Resume</span>
+        <span class="value">
+          <a [href]="'http://localhost:8080' + profile.resumeUrl" target="_blank" rel="noopener">
+            Download {{ profile.resumeFileName || 'resume' }}
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a routerLink="/profile" class="link-button">Create another profile</a>
+    </div>
+  </section>
+</main>

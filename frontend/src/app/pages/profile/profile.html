@@ -1,0 +1,235 @@
+<main class="page">
+  <section class="card">
+    <header class="card__header">
+      <p class="eyebrow">Profile setup</p>
+      <h1>Create your profile</h1>
+      <p class="subtitle">
+        Fill in the basics so we can tailor your resume to a job description later.
+      </p>
+    </header>
+
+    <!--
+      Beginner note:
+      The form tag groups all inputs. When the form is submitted, the "name" values
+      become the keys your backend reads (for example, firstName -> "Priya").
+    -->
+    <form
+      class="profile-form"
+      action="#"
+      method="post"
+      enctype="multipart/form-data"
+      (submit)="saveProfile($event)"
+    >
+      <div class="row two">
+        <div>
+          <!-- The label "for" must match the input "id" to improve accessibility. -->
+          <label for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            placeholder="e.g., Priya"
+            required
+          />
+        </div>
+        <div>
+          <label for="lastName">Last Name</label>
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            placeholder="e.g., Sharma"
+            required
+          />
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Gender</legend>
+        <!--
+          Beginner note:
+          Radio buttons share the same "name" so only one option is selected.
+        -->
+        <div class="options">
+          <label>
+            <input type="radio" name="gender" value="female" required />
+            Female
+          </label>
+          <label>
+            <input type="radio" name="gender" value="male" />
+            Male
+          </label>
+          <label>
+            <input type="radio" name="gender" value="non-binary" />
+            Non-binary
+          </label>
+          <label>
+            <input type="radio" name="gender" value="prefer-not-to-say" />
+            Prefer not to say
+          </label>
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="streetAddress">Street Address</label>
+        <!--
+          Beginner note:
+          Keep the street address as plain text because people type many formats.
+        -->
+        <input
+          type="text"
+          id="streetAddress"
+          name="streetAddress"
+          placeholder="123 Main St, Apt 4B"
+          required
+        />
+      </div>
+
+      <div class="row two">
+        <div>
+          <label for="city">City</label>
+          <!--
+            Beginner note:
+            City is free text for now. Later we can replace this with autocomplete.
+          -->
+          <input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="e.g., Austin"
+            required
+          />
+        </div>
+        <div>
+          <label for="state">State</label>
+          <select id="state" name="state" required>
+            <option value="">Select state</option>
+            <option value="al">Alabama</option>
+            <option value="ak">Alaska</option>
+            <option value="az">Arizona</option>
+            <option value="ar">Arkansas</option>
+            <option value="ca">California</option>
+            <option value="co">Colorado</option>
+            <option value="ct">Connecticut</option>
+            <option value="de">Delaware</option>
+            <option value="dc">District of Columbia</option>
+            <option value="fl">Florida</option>
+            <option value="ga">Georgia</option>
+            <option value="hi">Hawaii</option>
+            <option value="id">Idaho</option>
+            <option value="il">Illinois</option>
+            <option value="in">Indiana</option>
+            <option value="ia">Iowa</option>
+            <option value="ks">Kansas</option>
+            <option value="ky">Kentucky</option>
+            <option value="la">Louisiana</option>
+            <option value="me">Maine</option>
+            <option value="md">Maryland</option>
+            <option value="ma">Massachusetts</option>
+            <option value="mi">Michigan</option>
+            <option value="mn">Minnesota</option>
+            <option value="ms">Mississippi</option>
+            <option value="mo">Missouri</option>
+            <option value="mt">Montana</option>
+            <option value="ne">Nebraska</option>
+            <option value="nv">Nevada</option>
+            <option value="nh">New Hampshire</option>
+            <option value="nj">New Jersey</option>
+            <option value="nm">New Mexico</option>
+            <option value="ny">New York</option>
+            <option value="nc">North Carolina</option>
+            <option value="nd">North Dakota</option>
+            <option value="oh">Ohio</option>
+            <option value="ok">Oklahoma</option>
+            <option value="or">Oregon</option>
+            <option value="pa">Pennsylvania</option>
+            <option value="ri">Rhode Island</option>
+            <option value="sc">South Carolina</option>
+            <option value="sd">South Dakota</option>
+            <option value="tn">Tennessee</option>
+            <option value="tx">Texas</option>
+            <option value="ut">Utah</option>
+            <option value="vt">Vermont</option>
+            <option value="va">Virginia</option>
+            <option value="wa">Washington</option>
+            <option value="wv">West Virginia</option>
+            <option value="wi">Wisconsin</option>
+            <option value="wy">Wyoming</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="country">Country</label>
+        <!-- Beginner note: country is fixed to USA for this MVP. -->
+        <input
+          type="text"
+          id="country"
+          name="country"
+          value="United States"
+          readonly
+        />
+      </div>
+
+      <div class="row two">
+        <div>
+          <label for="race">Race</label>
+          <select id="race" name="race" required>
+            <option value="">Select one</option>
+            <option value="asian">Asian</option>
+            <option value="black">Black or African American</option>
+            <option value="hispanic">Hispanic or Latino</option>
+            <option value="white">White</option>
+            <option value="native">Native American or Alaska Native</option>
+            <option value="pacific">Native Hawaiian or Pacific Islander</option>
+            <option value="two-or-more">Two or more races</option>
+            <option value="prefer-not-to-say">Prefer not to say</option>
+          </select>
+        </div>
+        <div>
+          <label for="disabled">Disabled</label>
+          <select id="disabled" name="disabled" required>
+            <option value="">Select one</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="prefer-not-to-say">Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="protectedVeteran">Protected Veteran</label>
+        <select id="protectedVeteran" name="protectedVeteran" required>
+          <option value="">Select one</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="prefer-not-to-say">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="resume">Upload Resume</label>
+        <!--
+          Beginner note:
+          type="file" lets the user choose a file from their computer.
+          The accept value suggests allowed file types (PDF/DOC/DOCX).
+        -->
+        <input
+          type="file"
+          id="resume"
+          name="resume"
+          accept=".pdf,.doc,.docx"
+          required
+        />
+      </div>
+
+      <div class="actions">
+        <button type="submit">Save Profile</button>
+      </div>
+      <div class="status" *ngIf="saveMessage || saveError">
+        <p class="status__success" *ngIf="saveMessage">{{ saveMessage }}</p>
+        <p class="status__error" *ngIf="saveError">{{ saveError }}</p>
+      </div>
+    </form>
+  </section>
+</main>

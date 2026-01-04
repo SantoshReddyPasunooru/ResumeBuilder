@@ -1,0 +1,19 @@
+<main>
+  <!--
+    Beginner note:
+    This header is shown on every page. The Profile link points to the
+    current user's profile (if they have one).
+  -->
+  <header class="top-bar">
+    <button class="icon-button" type="button" (click)="goToProfile()">Profile</button>
+    <button class="icon-button" type="button" (click)="logout()">
+      Log out
+    </button>
+  </header>
+
+  <!--
+    Beginner note:
+    router-outlet shows the page that matches the current URL route.
+  -->
+  <router-outlet></router-outlet>
+</main>

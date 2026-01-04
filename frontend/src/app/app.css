@@ -1,0 +1,30 @@
+/* Beginner note: these styles keep the top bar visible on every page. */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 8vw 0;
+  pointer-events: auto;
+}
+
+.icon-link,
+.icon-button {
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid rgba(31, 26, 22, 0.15);
+  background: rgba(255, 248, 235, 0.85);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-link:hover,
+.icon-button:hover {
+  border-color: rgba(31, 26, 22, 0.3);
+  box-shadow: 0 6px 14px rgba(31, 26, 22, 0.12);
+}

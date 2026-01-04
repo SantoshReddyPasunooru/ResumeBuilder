@@ -1,0 +1,78 @@
+<main class="page">
+  <section class="card">
+    <header class="card__header">
+      <p class="eyebrow">Welcome</p>
+      <h1>Log in or sign up</h1>
+      <p class="subtitle">
+        Start with your email and password. After signup, you'll land on the profile page.
+      </p>
+    </header>
+
+    <div class="forms">
+      <form class="auth-form" (submit)="submitLogin($event)">
+        <h2>Login</h2>
+        <!--
+          Beginner note:
+          The name attribute is the key your backend will read on submit.
+        -->
+        <label for="loginEmail">Email</label>
+        <input
+          type="email"
+          id="loginEmail"
+          name="loginEmail"
+          placeholder="you@example.com"
+          required
+        />
+
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          name="loginPassword"
+          placeholder="Enter your password"
+          required
+        />
+
+        <button type="submit">Log In</button>
+        <p class="status status__success" *ngIf="loginMessage">{{ loginMessage }}</p>
+        <p class="status status__error" *ngIf="loginError">{{ loginError }}</p>
+      </form>
+
+      <form class="auth-form" (submit)="submitSignup($event)">
+        <h2>Sign up</h2>
+        <label for="signupEmail">Email</label>
+        <input
+          type="email"
+          id="signupEmail"
+          name="signupEmail"
+          placeholder="you@example.com"
+          required
+        />
+
+        <label for="signupPassword">Password</label>
+        <input
+          type="password"
+          id="signupPassword"
+          name="signupPassword"
+          placeholder="Create a password"
+          required
+        />
+
+        <label for="signupConfirm">Confirm Password</label>
+        <input
+          type="password"
+          id="signupConfirm"
+          name="signupConfirm"
+          placeholder="Re-enter password"
+          required
+        />
+
+        <button type="submit">Create Account</button>
+        <p class="status status__success" *ngIf="signupMessage">{{ signupMessage }}</p>
+        <p class="status status__error" *ngIf="signupError">{{ signupError }}</p>
+        <!-- Beginner note: this link simulates the next page after signup. -->
+        <a class="link" routerLink="/profile">Go to profile (demo)</a>
+      </form>
+    </div>
+  </section>
+</main>

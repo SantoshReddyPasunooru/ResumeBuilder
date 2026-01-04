@@ -1,0 +1,172 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 64px 8vw;
+  animation: fadeIn 0.9s ease;
+}
+
+.card {
+  width: min(760px, 100%);
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 28px 60px rgba(31, 26, 22, 0.18);
+  backdrop-filter: blur(12px);
+  display: grid;
+  gap: 24px;
+}
+
+.card__header {
+  display: grid;
+  gap: 10px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.profile-form {
+  display: grid;
+  gap: 18px;
+}
+
+.row {
+  display: grid;
+  gap: 12px;
+}
+
+/*
+  Beginner note:
+  A media query changes the layout only on wider screens.
+*/
+@media (min-width: 640px) {
+  .row.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+label {
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 26, 22, 0.15);
+  font-size: 1rem;
+  font-family: inherit;
+  background: white;
+}
+
+/* Beginner note: radios are tiny controls, so we remove the full-width styling. */
+input[type="radio"] {
+  width: auto;
+  margin: 0;
+}
+
+fieldset {
+  border: 1px solid rgba(31, 26, 22, 0.15);
+  border-radius: 16px;
+  padding: 12px 16px 16px;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 8px;
+}
+
+.options {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.options label {
+  font-weight: 500;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status {
+  border-radius: 16px;
+  padding: 12px 16px;
+  background: rgba(31, 26, 22, 0.06);
+  display: grid;
+  gap: 6px;
+  font-size: 0.98rem;
+}
+
+.status__success {
+  margin: 0;
+  color: #1c5f2f;
+  font-weight: 600;
+}
+
+.status__error {
+  margin: 0;
+  color: #a23721;
+  font-weight: 600;
+}
+
+.status__link {
+  margin: 0;
+}
+
+.status__link a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.status__link a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+  border-radius: 999px;
+  padding: 12px 22px;
+  border: none;
+  background: var(--accent);
+  color: #140c05;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(196, 115, 38, 0.28);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

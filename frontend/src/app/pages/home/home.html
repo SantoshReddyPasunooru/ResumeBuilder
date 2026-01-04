@@ -1,0 +1,18 @@
+<main class="page">
+  <section class="card">
+    <header class="card__header">
+      <p class="eyebrow">Home</p>
+      <h1>Welcome back</h1>
+      <p class="subtitle">Use the buttons below to manage your profile.</p>
+    </header>
+
+    <div class="actions">
+      <button class="link-button" type="button" (click)="goToProfile()">Profile</button>
+      <button class="ghost-button" type="button" (click)="logout()">Log out</button>
+    </div>
+
+    <p class="status" *ngIf="!isLoggedIn">
+      Please log in to see your profile.
+    </p>
+  </section>
+</main>
